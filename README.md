@@ -13,17 +13,17 @@ Write novels, short stories, and serial fiction with AI that keeps your voice, t
 
 ## Quick Start
 
-1. **Install** for your app: [Claude.ai](#claudeai), [Claude Code or Cowork](#claude-code-and-cowork), or [Codex, Cursor, OpenCode or Grok](#codex-cursor-opencode-and-grok).
+1. **Install** for your app: [Claude.ai](#claudeai), [Claude Code or Cowork](#claude-code-and-cowork), [Codex, Cursor, OpenCode or Grok](#codex-cursor-opencode-and-grok), or [Antigravity CLI](#antigravity-cli).
 2. **Run project setup once, before you write anything.** Muse never starts it for you:
 
    | App | Run |
    |---|---|
    | Claude.ai | turn on `project-setup` and ask it to set up your project |
    | Claude Code / Cowork | `/creative-writing-skills:project-setup` |
-   | Codex, Cursor, OpenCode, Grok | the `project-setup` skill |
+   | Codex, Cursor, OpenCode, Grok, Antigravity | the `project-setup` skill |
 
    It interviews you about the project, collects writing samples, and creates your `AGENTS.md` (the project's conventions), the `kb/` knowledge base layout and your first style files. Everything muse does reads those, so skipping this step makes it guess your conventions.
-3. **Start writing with muse**: turn on `creative-writing-muse` (Claude.ai, Cowork, Codex, OpenCode), or start the `muse` agent (`claude --agent creative-writing-skills:muse` in Claude Code; choose `muse` as the agent in Cursor and Grok).
+3. **Start writing with muse**: turn on `creative-writing-muse` (Claude.ai, Cowork, Codex, OpenCode), or start the `muse` agent (`claude --agent creative-writing-skills:muse` in Claude Code; choose `muse` as the agent in Cursor and Grok; `agy --agent muse` in Antigravity).
 
 ## Installation
 
@@ -92,6 +92,18 @@ opencode plugin add git+https://github.com/haowjy/creative-writing-skills.git
 grok plugin marketplace add https://github.com/haowjy/creative-writing-skills
 grok plugin install creative-writing-skills --trust
 ```
+
+### Antigravity CLI
+
+Antigravity (`agy`) has no plugin build here yet: `agy plugin install` wants a `plugin.json` at the plugin root, which the generated `plugin/` trees don't carry. Install through Mars instead, which writes skills and agents into the project as an `agy` plugin (`.agy/`, plus a pointer in `.agents/plugins.json`):
+
+```bash
+mars add haowjy/creative-writing-skills
+mars link agy
+mars sync
+```
+
+Skills and agents load; start muse with `agy --agent muse`. Agent files carry no model, so muse runs on whatever `agy` is set to. This path follows [Mars's documented `.agy` target](https://pypi.org/project/mars-agents/) and has not been run against a live `agy` here.
 
 ## How It Works
 
@@ -200,7 +212,7 @@ my-story/
 
 ## Compatibility
 
-| Feature | Claude.ai | Claude Code / Cowork | Cursor / Grok | Codex / OpenCode | Meridian |
+| Feature | Claude.ai | Claude Code / Cowork | Cursor / Grok / Antigravity | Codex / OpenCode | Meridian |
 |---|:---:|:---:|:---:|:---:|:---:|
 | Skills | Marketplace or upload | Yes | Yes | Yes | Yes |
 | Agents | No (grayed out in chat) | Yes | Yes | No | Yes |

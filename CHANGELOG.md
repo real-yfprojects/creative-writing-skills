@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Antigravity CLI: README and `project-setup` document installing through Mars's `.agy` target (`mars link agy`). No plugin build yet, because Mars builds only Claude, Codex, Grok and OpenCode trees.
+
 ## [0.11.5] - 2026-12-09
 
 - Bundles meridian-base 0.26.1: `/atlas` catch-up pages rely on the starter template, with fewer layout prescriptions.
