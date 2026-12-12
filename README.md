@@ -95,7 +95,11 @@ grok plugin install creative-writing-skills --trust
 
 ### Antigravity CLI
 
-Antigravity (`agy`) has no plugin build here yet: `agy plugin install` wants a `plugin.json` at the plugin root, which the generated `plugin/` trees don't carry. Install through Mars instead, which writes skills and agents into the project as an `agy` plugin (`.agy/`, plus a pointer in `.agents/plugins.json`):
+```bash
+agy plugin install https://github.com/haowjy/creative-writing-skills
+```
+
+The repository carries an Antigravity manifest (`.antigravity-plugin/plugin.json`) that loads the repo's `agents/` and `skills/` plus the built skill set in `plugin/claude/skills`, which includes the shared skills from meridian-base. Start muse with `agy --agent muse`. This route is untested: `agy` was not available when it was written, and the root `agents/` files carry Mars-only keys (`models`, `subagents`, `sandbox`) that `agy` may or may not ignore. If it misbehaves, use the Mars route, which writes agy-native files:
 
 ```bash
 mars add haowjy/creative-writing-skills
@@ -103,7 +107,7 @@ mars link agy
 mars sync
 ```
 
-Skills and agents load; start muse with `agy --agent muse`. Agent files carry no model, so muse runs on whatever `agy` is set to. This path follows [Mars's documented `.agy` target](https://pypi.org/project/mars-agents/) and has not been run against a live `agy` here.
+Mars writes skills and agents to `.agy/` and a pointer in `.agents/plugins.json`. Agent files carry no model, so muse runs on whatever `agy` is set to.
 
 ## How It Works
 

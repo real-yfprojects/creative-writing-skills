@@ -1,6 +1,6 @@
 # Other Harnesses
 
-The plugin also builds for Codex, Cursor, OpenCode, and Grok, and installs into Antigravity through Mars. Codex and
+The plugin also builds for Codex, Cursor, OpenCode, and Grok, and installs into Antigravity. Codex and
 OpenCode load skills but not agents, so use the `creative-writing-muse` skill
 there; Cursor, Grok and Antigravity load the agents too.
 
@@ -43,6 +43,12 @@ grok plugin install creative-writing-skills --trust
 Agents and skills load from the same tree Claude Code uses.
 
 ## Antigravity
+
+```bash
+agy plugin install https://github.com/haowjy/creative-writing-skills
+```
+
+If agents or skills misbehave there, use Mars's agy-native files instead:
 
 ```bash
 mars add haowjy/creative-writing-skills

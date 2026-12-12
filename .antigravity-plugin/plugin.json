@@ -1,0 +1,11 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "creative-writing-skills",
+  "displayName": "Creative Writing Skills",
+  "description": "Composable agents and skills for creative writing projects. The muse agent is the primary entry point: a creative partner that brainstorms, drafts, critiques, and maintains your story's knowledge base.",
+  "homepage": "https://github.com/haowjy/creative-writing-skills",
+  "repository": "https://github.com/haowjy/creative-writing-skills",
+  "license": "Apache-2.0",
+  "keywords": ["creative-writing", "fiction", "writing"],
+  "skills": ["plugin/claude/skills"]
+}

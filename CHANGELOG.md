@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- Antigravity CLI: README and `project-setup` document installing through Mars's `.agy` target (`mars link agy`). No plugin build yet, because Mars builds only Claude, Codex, Grok and OpenCode trees.
+- Antigravity CLI: `.antigravity-plugin/plugin.json` lets `agy plugin install https://github.com/haowjy/creative-writing-skills` load the repo's agents and skills plus the built skill set in `plugin/claude/skills`. Untested against a live `agy`. README and `project-setup` also document Mars's `.agy` target (`mars link agy`) as the fallback.
 
 ## [0.11.5] - 2026-12-09
 
